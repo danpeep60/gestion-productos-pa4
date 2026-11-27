@@ -1,0 +1,43 @@
+<h2 class="mb-4">Dashboard</h2>
+
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card text-center"><div class="card-body">
+      <h6 class="text-muted">Usuarios</h6>
+      <h3>{{ resumen.usuarios }}</h3>
+    </div></div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card text-center"><div class="card-body">
+      <h6 class="text-muted">Productos</h6>
+      <h3>{{ resumen.productos }}</h3>
+    </div></div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card text-center"><div class="card-body">
+      <h6 class="text-muted">Pedidos</h6>
+      <h3>{{ resumen.pedidos }}</h3>
+    </div></div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card text-center"><div class="card-body">
+      <h6 class="text-muted">Pedidos pendientes</h6>
+      <h3>{{ resumen.pendientes }}</h3>
+    </div></div>
+  </div>
+</div>
+
+<h5>Últimos productos registrados</h5>
+<ul class="list-group">
+  <li class="list-group-item d-flex justify-content-between" *ngFor="let p of recientes">
+    <span>{{ p.nombre }} <small class="text-muted">({{ p.categoria }}) - stock: {{ p.stock }}</small></span>
+    <strong>{{ p.precio | currency:'PEN':'S/ ' }}</strong>
+  </li>
+</ul>
+
+<div class="mt-4 d-flex gap-2">
+  <a routerLink="/productos/nuevo" class="btn btn-primary">Registrar nuevo producto</a>
+  <a routerLink="/pedidos" class="btn btn-outline-dark">Ver pedidos</a>
+</div>

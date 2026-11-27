@@ -1,0 +1,57 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Productos</h2>
+  <a routerLink="/productos/nuevo" class="btn btn-primary">+ Nuevo</a>
+</div>
+
+<!-- buscador y filtro por categoria -->
+<div class="row g-2 mb-3">
+  <div class="col-12 col-md-5">
+    <input type="text" class="form-control" placeholder="Buscar por nombre..." [(ngModel)]="buscar" (keyup.enter)="cargar()">
+  </div>
+  <div class="col-12 col-md-4">
+    <select class="form-select" [(ngModel)]="categoria" (change)="cargar()">
+      <option value="">Todas las categorías</option>
+      <option *ngFor="let c of categorias" [value]="c">{{ c }}</option>
+    </select>
+  </div>
+  <div class="col-12 col-md-3 d-flex gap-2">
+    <button class="btn btn-dark" (click)="cargar()">Buscar</button>
+    <button class="btn btn-outline-secondary" (click)="limpiarFiltros()">Limpiar</button>
+  </div>
+</div>
+
+<div *ngIf="mensaje" class="alert alert-success">{{ mensaje }}</div>
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>Nombre</th>
+        <th>Categoría</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Descripción</th>
+        <th class="text-end">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of productos">
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.categoria }}</td>
+        <td>{{ p.precio | currency:'PEN':'S/ ' }}</td>
+        <td>
+          <span class="badge" [class.bg-danger]="p.stock === 0" [class.bg-success]="p.stock > 0">{{ p.stock }}</span>
+        </td>
+        <td>{{ p.descripcion }}</td>
+        <td class="text-end">
+          <a [routerLink]="['/productos/editar', p._id]" class="btn btn-sm btn-warning me-2">Editar</a>
+          <button class="btn btn-sm btn-danger" (click)="eliminar(p)">Eliminar</button>
+        </td>
+      </tr>
+      <tr *ngIf="productos.length === 0">
+        <td colspan="6" class="text-center text-muted">No hay productos que mostrar</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

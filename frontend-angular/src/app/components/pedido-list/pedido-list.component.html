@@ -1,0 +1,38 @@
+<h2 class="mb-3">Pedidos</h2>
+
+<div *ngIf="mensaje" class="alert alert-success">{{ mensaje }}</div>
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>Fecha</th>
+        <th>Cliente</th>
+        <th>Productos</th>
+        <th>Total</th>
+        <th>Estado</th>
+        <th class="text-end">Detalle</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of pedidos">
+        <td>{{ p.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{ p.usuario?.nombre }}<br><small class="text-muted">{{ p.usuario?.email }}</small></td>
+        <td>{{ p.items.length }}</td>
+        <td>{{ p.total | currency:'PEN':'S/ ' }}</td>
+        <td>
+          <select class="form-select form-select-sm" (change)="cambiarEstado(p, $any($event.target).value)">
+            <option *ngFor="let e of estados" [value]="e" [selected]="e === p.estado">{{ e }}</option>
+          </select>
+        </td>
+        <td class="text-end">
+          <a [routerLink]="['/pedidos', p._id]" class="btn btn-sm btn-outline-primary">Ver</a>
+        </td>
+      </tr>
+      <tr *ngIf="pedidos.length === 0">
+        <td colspan="6" class="text-center text-muted">Todavía no hay pedidos</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
