@@ -6,8 +6,8 @@ Aplicación web Full Stack para una tienda virtual de productos tecnológicos. T
 - **Tienda para clientes** (Next.js + React): catálogo, carrito, pedidos e historial.
 
 ## Enlaces
-- **Panel administrativo (Angular):** https://REEMPLAZA-PANEL.vercel.app
-- **Tienda (Next.js):** https://REEMPLAZA-TIENDA.vercel.app
+- **Panel administrativo (Angular):** https://pa4-panel-admin.vercel.app
+- **Tienda (Next.js):** https://pa4-tienda.vercel.app
 - **API (backend):** https://gestion-productos-pa4.onrender.com
 - **Repositorio:** https://github.com/danpeep60/gestion-productos-pa4
 
