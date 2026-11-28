@@ -8,7 +8,7 @@ Aplicación web Full Stack para una tienda virtual de productos tecnológicos. T
 ## Enlaces
 - **Panel administrativo (Angular):** https://REEMPLAZA-PANEL.vercel.app
 - **Tienda (Next.js):** https://REEMPLAZA-TIENDA.vercel.app
-- **API (backend):** https://REEMPLAZA-API.onrender.com
+- **API (backend):** https://gestion-productos-pa4.onrender.com
 - **Repositorio:** https://github.com/danpeep60/gestion-productos-pa4
 
 > La API está en el plan gratuito de Render y se suspende tras 15 minutos sin uso. El primer acceso puede tardar hasta un minuto.
